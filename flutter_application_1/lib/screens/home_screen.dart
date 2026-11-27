@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_application_1/constants.dart';
 import 'package:flutter_application_1/screens/newsfeed_screen.dart';
+import 'package:flutter_application_1/screens/notification_screen.dart';
 import 'package:flutter_application_1/widgets/custom_text.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -39,6 +40,7 @@ class _HomeScreenState extends State<HomeScreen> {
         controller: _pageController,
         children: const <Widget>[
           NewsfeedScreen(),
+          NotificationScreen(),
         ],
         onPageChanged: (page) {
           setState(() {
