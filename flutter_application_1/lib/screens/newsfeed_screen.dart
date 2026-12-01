@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/widgets/newsfeed_cart.dart';
+import 'package:flutter_application_1/widgets/post_card.dart';
 
 class NewsfeedScreen extends StatelessWidget {
   const NewsfeedScreen({super.key});
@@ -25,8 +25,7 @@ class NewsfeedScreen extends StatelessWidget {
         ),
         NewsfeedCard(
           userName: 'Big Smoke',
-          postContent:
-              'All we had to do was follow the damn train, CJ!',
+          postContent: 'All we had to do was follow the damn train, CJ!',
           date: '4 hours ago',
           numOfLikes: 850,
           hasImage: false,

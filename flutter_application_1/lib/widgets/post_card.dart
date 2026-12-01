@@ -58,9 +58,7 @@ class NewsfeedCard extends StatelessWidget {
                           fontSize: ScreenUtil().setSp(12),
                           color: Colors.grey,
                         ),
-                        SizedBox(
-                          width: ScreenUtil().setWidth(3),
-                        ),
+                        SizedBox(width: ScreenUtil().setWidth(3)),
                         Icon(
                           Icons.public,
                           color: Colors.grey,
@@ -74,21 +72,15 @@ class NewsfeedCard extends StatelessWidget {
                 const Icon(Icons.more_horiz),
               ],
             ),
-            SizedBox(
-              height: ScreenUtil().setHeight(5),
-            ),
+            SizedBox(height: ScreenUtil().setHeight(5)),
             CustomText(
               text: postContent,
               fontSize: ScreenUtil().setSp(12),
               color: Colors.black,
             ),
-            SizedBox(
-              height: ScreenUtil().setHeight(5),
-            ),
+            SizedBox(height: ScreenUtil().setHeight(5)),
             hasImage == true && imagePath != null
-                ? Image(
-                    image: AssetImage(imagePath!),
-                  )
+                ? Image(image: AssetImage(imagePath!))
                 : const SizedBox.shrink(),
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -97,10 +89,7 @@ class NewsfeedCard extends StatelessWidget {
                   onPressed: () {
                     debugPrint('Like button pressed');
                   },
-                  icon: const Icon(
-                    Icons.thumb_up,
-                    color: fbPrimary,
-                  ),
+                  icon: const Icon(Icons.thumb_up, color: fbPrimary),
                   label: CustomText(
                     text: numOfLikes.toString(),
                     fontSize: ScreenUtil().setSp(12),
@@ -114,10 +103,7 @@ class NewsfeedCard extends StatelessWidget {
                 ),
                 TextButton.icon(
                   onPressed: () {},
-                  icon: const Icon(
-                    Icons.redo,
-                    color: fbDarkPrimary,
-                  ),
+                  icon: const Icon(Icons.redo, color: fbDarkPrimary),
                   label: CustomText(
                     text: 'Share',
                     fontSize: ScreenUtil().setSp(12),
@@ -129,9 +115,7 @@ class NewsfeedCard extends StatelessWidget {
             Row(
               children: [
                 const Icon(Icons.person),
-                SizedBox(
-                  width: ScreenUtil().setWidth(10),
-                ),
+                SizedBox(width: ScreenUtil().setWidth(10)),
                 Container(
                   padding: EdgeInsets.fromLTRB(
                     ScreenUtil().setWidth(10),
@@ -145,9 +129,7 @@ class NewsfeedCard extends StatelessWidget {
                   decoration: BoxDecoration(
                     color: Colors.grey[200],
                     borderRadius: BorderRadius.all(
-                      Radius.circular(
-                        ScreenUtil().setSp(10),
-                      ),
+                      Radius.circular(ScreenUtil().setSp(10)),
                     ),
                   ),
                   child: CustomText(
@@ -158,9 +140,7 @@ class NewsfeedCard extends StatelessWidget {
                 ),
               ],
             ),
-            SizedBox(
-              height: ScreenUtil().setHeight(10),
-            ),
+            SizedBox(height: ScreenUtil().setHeight(10)),
             CustomText(
               text: 'View all comments',
               fontSize: ScreenUtil().setSp(12),
