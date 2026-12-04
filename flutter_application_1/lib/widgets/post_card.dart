@@ -4,7 +4,7 @@ import 'package:flutter_application_1/constants.dart';
 import 'package:flutter_application_1/screens/detail_screen.dart';
 import 'package:flutter_application_1/widgets/custom_text.dart';
 
-class NewsfeedCard extends StatelessWidget {
+class NewsfeedCard extends StatefulWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -25,6 +25,27 @@ class NewsfeedCard extends StatelessWidget {
   });
 
   @override
+  State<NewsfeedCard> createState() => _NewsfeedCardState();
+}
+
+class _NewsfeedCardState extends State<NewsfeedCard> {
+  late int _likeCount;
+  bool _isLiked = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _likeCount = widget.numOfLikes;
+  }
+
+  void _toggleLike() {
+    setState(() {
+      _isLiked = !_isLiked;
+      _likeCount += _isLiked ? 1 : -1;
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     final screenUtilSp = ScreenUtil().setSp(10);
     final screenUtilWidth = ScreenUtil().setWidth(10);
@@ -39,12 +60,12 @@ class NewsfeedCard extends StatelessWidget {
             context,
             MaterialPageRoute<void>(
               builder: (_) => DetailScreen(
-                userName: userName,
-                postContent: postContent,
-                date: date,
-                numOfLikes: numOfLikes,
-                imageUrl: hasImage == true ? imagePath ?? '' : '',
-                profileImageUrl: profileImagePath ?? '',
+                userName: widget.userName,
+                postContent: widget.postContent,
+                date: widget.date,
+                numOfLikes: _likeCount,
+                imageUrl: widget.hasImage == true ? widget.imagePath ?? '' : '',
+                profileImageUrl: widget.profileImagePath ?? '',
               ),
             ),
           );
@@ -57,17 +78,17 @@ class NewsfeedCard extends StatelessWidget {
               Row(
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  profileImagePath == null
+                  widget.profileImagePath == null
                       ? const CircleAvatar(child: Icon(Icons.person))
                       : CircleAvatar(
-                          backgroundImage: AssetImage(profileImagePath!),
+                          backgroundImage: AssetImage(widget.profileImagePath!),
                         ),
                   SizedBox(width: screenUtilWidth),
                   Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       CustomText(
-                        text: userName,
+                        text: widget.userName,
                         fontSize: screenUtilFontUserNameSize,
                         color: Colors.black,
                         fontWeight: FontWeight.bold,
@@ -77,7 +98,7 @@ class NewsfeedCard extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           CustomText(
-                            text: date,
+                            text: widget.date,
                             fontSize: ScreenUtil().setSp(12),
                             color: Colors.grey,
                           ),
@@ -97,26 +118,27 @@ class NewsfeedCard extends StatelessWidget {
               ),
               SizedBox(height: ScreenUtil().setHeight(5)),
               CustomText(
-                text: postContent,
+                text: widget.postContent,
                 fontSize: ScreenUtil().setSp(12),
                 color: Colors.black,
               ),
               SizedBox(height: ScreenUtil().setHeight(5)),
-              hasImage == true && imagePath != null
-                  ? Image(image: AssetImage(imagePath!))
+              widget.hasImage == true && widget.imagePath != null
+                  ? Image(image: AssetImage(widget.imagePath!))
                   : const SizedBox.shrink(),
               Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   TextButton.icon(
-                    onPressed: () {
-                      debugPrint('Like button pressed');
-                    },
-                    icon: const Icon(Icons.thumb_up, color: fbPrimary),
+                    onPressed: _toggleLike,
+                    icon: Icon(
+                      _isLiked ? Icons.thumb_up : Icons.thumb_up_outlined,
+                      color: _isLiked ? fbPrimary : fbDarkPrimary,
+                    ),
                     label: CustomText(
-                      text: numOfLikes.toString(),
+                      text: _likeCount.toString(),
                       fontSize: ScreenUtil().setSp(12),
-                      color: fbDarkPrimary,
+                      color: _isLiked ? fbPrimary : fbDarkPrimary,
                     ),
                   ),
                   CustomText(
