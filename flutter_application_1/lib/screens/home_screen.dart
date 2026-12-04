@@ -30,9 +30,9 @@ class _HomeScreenState extends State<HomeScreen> {
         shadowColor: fbTextColorWhite,
         elevation: 2,
         title: CustomText(
-          text: 'Facebook',
+          text: 'BokFace',
           fontSize: ScreenUtil().setSp(25),
-          color: fbPrimary,
+          color: fbDarkPrimary,
           fontFamily: 'Klavika',
           fontWeight: FontWeight.w700,
         ),

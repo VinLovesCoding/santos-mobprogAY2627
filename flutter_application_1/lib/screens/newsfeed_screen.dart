@@ -15,6 +15,7 @@ class NewsfeedScreen extends StatelessWidget {
           numOfLikes: 3000,
           hasImage: true,
           imagePath: 'assets/icons/images/cj_meme.jpg',
+          profileImagePath: 'assets/icons/images/cj_profile.png',
         ),
         NewsfeedCard(
           userName: 'Steve Rogers',
@@ -22,6 +23,7 @@ class NewsfeedScreen extends StatelessWidget {
           date: '2 hours ago',
           numOfLikes: 10,
           hasImage: false,
+          profileImagePath: 'assets/icons/images/steve_profile.png',
         ),
         NewsfeedCard(
           userName: 'Big Smoke',
@@ -29,6 +31,7 @@ class NewsfeedScreen extends StatelessWidget {
           date: '4 hours ago',
           numOfLikes: 850,
           hasImage: false,
+          profileImagePath: 'assets/icons/images/big_smoke_profile.png',
         ),
         NewsfeedCard(
           userName: 'Sweet Johnson',
@@ -43,6 +46,7 @@ class NewsfeedScreen extends StatelessWidget {
           date: 'Yesterday at 4:30 PM',
           numOfLikes: 512,
           hasImage: false,
+          profileImagePath: 'assets/icons/images/peter_parker_profile.png',
         ),
         NewsfeedCard(
           userName: 'Natasha Romanoff',
@@ -50,6 +54,7 @@ class NewsfeedScreen extends StatelessWidget {
           date: 'Yesterday at 7:00 PM',
           numOfLikes: 245,
           hasImage: false,
+          profileImagePath: 'assets/icons/images/natasha_romanoff_profile.png',
         ),
         NewsfeedCard(
           userName: 'Bruce Banner',
@@ -57,6 +62,7 @@ class NewsfeedScreen extends StatelessWidget {
           date: '2 days ago',
           numOfLikes: 128,
           hasImage: false,
+          profileImagePath: 'assets/icons/images/bruce_banner_profile.png',
         ),
         NewsfeedCard(
           userName: 'Sam Wilson',
@@ -71,6 +77,7 @@ class NewsfeedScreen extends StatelessWidget {
           date: '4 days ago',
           numOfLikes: 920,
           hasImage: false,
+          profileImagePath: 'assets/icons/images/thor_odinson_profile.png',
         ),
         NewsfeedCard(
           userName: 'Carol Danvers',
